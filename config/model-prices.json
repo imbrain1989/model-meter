@@ -1,0 +1,36 @@
+{
+  "default": 0.002,
+  "models": {
+    "openai/gpt-4": 0.03,
+    "openai/gpt-3.5-turbo": 0.002,
+    "anthropic/claude-3": 0.015,
+    "google/gemini-pro": 0.0005,
+    "xiaomi/mimo-v2-pro": 0.001,
+    "longcat/LongCat-Flash-Thinking-2601": 0.0008,
+    "qwen-portal/coder-model": 0.0015,
+    "custom-127-0-0-1-1234/qwen/qwen3.5-35b-a3b": 0.0015
+  },
+  "customPrices": {
+    "promotional": {
+      "rate": 0.8,
+      "models": ["xiaomi/mimo-v2-pro"]
+    },
+    "enterprise": {
+      "rate": 0.9,
+      "models": ["openai/gpt-4", "anthropic/claude-3"]
+    }
+  },
+  "billingModel": {
+    "default": "per_token",
+    "models": {
+      "openai/gpt-4": "per_token",
+      "openai/gpt-3.5-turbo": "per_token",
+      "anthropic/claude-3": "per_token",
+      "google/gemini-pro": "per_token",
+      "xiaomi/mimo-v2-pro": "per_token",
+      "longcat/LongCat-Flash-Thinking-2601": "per_token",
+      "qwen-portal/coder-model": "per_token",
+      "custom-127-0-0-1-1234/qwen/qwen3.5-35b-a3b": "per_token"
+    }
+  }
+}

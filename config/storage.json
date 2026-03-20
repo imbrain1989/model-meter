@@ -1,0 +1,29 @@
+{
+  "type": "memory",
+  "retentionDays": 90,
+  "compression": true,
+  "backupEnabled": true,
+  "memoryConfig": {
+    "category": "model-meter",
+    "maxRecords": 100000,
+    "flushInterval": 300,
+    "backupInterval": 86400
+  },
+  "dataStructure": {
+    "tokens": {
+      "type": "time_series",
+      "fields": ["timestamp", "model", "sessionId", "userId", "promptTokens", "completionTokens", "totalTokens", "totalCost", "duration"],
+      "indexes": ["timestamp", "model", "userId"]
+    },
+    "costs": {
+      "type": "aggregated",
+      "fields": ["period", "model", "totalTokens", "totalCost", "requestCount"],
+      "granularities": ["hourly", "daily", "weekly", "monthly"]
+    },
+    "alerts": {
+      "type": "log",
+      "fields": ["timestamp", "level", "type", "message", "data"],
+      "maxEntries": 1000
+    }
+  }
+}

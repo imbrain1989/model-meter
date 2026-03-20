@@ -1,0 +1,21 @@
+{
+  "name": "@openclaw/model-meter",
+  "version": "1.0.0",
+  "description": "大模型流量计 - 统计OpenClaw模型调用的tokens和成本",
+  "main": "index.js",
+  "scripts": {
+    "start": "node scripts/enable-monitoring.js",
+    "report": "node scripts/report.js",
+    "test": "node scripts/test.js"
+  },
+  "keywords": ["openclaw", "model-meter", "token-counter", "cost-monitor"],
+  "author": "OpenClaw Team",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.0",
+    "commander": "^11.0.0",
+    "csv-writer": "^1.6.0",
+    "jsonfile": "^6.1.0",
+    "uuid": "^9.0.0"
+  }
+}

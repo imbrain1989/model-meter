@@ -1,0 +1,41 @@
+{
+  "dailyLimit": 100,
+  "weeklyLimit": 500,
+  "monthlyLimit": 2000,
+  "sensitivity": "medium",
+  "notificationChannels": ["feishu"],
+  "alertThresholds": {
+    "costPerRequest": 0.01,
+    "tokenEfficiency": 0.3,
+    "modelSwitch": true,
+    "usageSpike": 2.0,
+    "costVariance": 0.15
+  },
+  "notificationConfig": {
+    "feishu": {
+      "enabled": true,
+      "userId": "ou_3b363dce9bb583f7ec9f822e2b7a7880",
+      "messageFormat": {
+        "dailyLimit": "⚠️ 成本超限告警：今日累计成本 ${cost}，超过阈值 ${limit}",
+        "costPerRequest": "🚨 单次调用成本过高：${model} 调用成本 $${cost}",
+        "tokenEfficiency": "💡 Token效率提醒：${model} 效率 ${efficiency}",
+        "usageSpike": "📈 使用量激增：${model} 使用量增长 ${growth}%",
+        "costVariance": "🔍 计费异常：${model} 成本与预期偏差 ${variance}%"
+      }
+    }
+  },
+  "alertLevels": {
+    "info": {
+      "threshold": 0.6,
+      "color": "blue"
+    },
+    "warning": {
+      "threshold": 0.8,
+      "color": "yellow"
+    },
+    "critical": {
+      "threshold": 1.0,
+      "color": "red"
+    }
+  }
+}
